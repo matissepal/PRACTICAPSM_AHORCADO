@@ -22,6 +22,17 @@ public class AhorcadoV10 {
         juego.seleccionarPalabra();
         juego.mostrarPalabra();
 
+        char letra = juego.pedirLetra();
+
+        boolean acierto = juego.comprobarLetra(letra);
+
+        if (acierto) {
+            System.out.println("¡Letra correcta!");
+        } else {
+            System.out.println("Letra incorrecta");
+        }
+
+        juego.mostrarPalabra();
     }
 
 }
