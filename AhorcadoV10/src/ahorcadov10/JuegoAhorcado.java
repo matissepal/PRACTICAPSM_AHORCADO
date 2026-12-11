@@ -4,6 +4,8 @@
  */
 package ahorcadov10;
 
+import java.util.Scanner;
+
 /**
  *
  * @author Usuario
@@ -13,6 +15,7 @@ public class JuegoAhorcado {
     String[] palabras = {"CASA", "GATO", "PERRO", "LUNA", "SOL"};
     String palabraSecreta;
     private char[] progreso;
+    private Scanner sc = new Scanner(System.in);
 
     public void seleccionarPalabra() {
         int posicion = (int) (Math.random() * palabras.length);
@@ -33,6 +36,35 @@ public class JuegoAhorcado {
         }
 
         System.out.println();
+    }
+
+    public char pedirLetra() {
+
+        System.out.print("Introduce una letra: ");
+        String entrada = sc.nextLine().toUpperCase();
+
+        while (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
+
+            System.out.print("Introduce una sola letra: ");
+            entrada = sc.nextLine().toUpperCase();
+        }
+
+        return entrada.charAt(0);
+    }
+
+    public boolean comprobarLetra(char letra) {
+
+        boolean acierto = false;
+
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+
+            if (palabraSecreta.charAt(i) == letra) {
+                progreso[i] = letra;
+                acierto = true;
+            }
+        }
+
+        return acierto;
     }
 
 }
