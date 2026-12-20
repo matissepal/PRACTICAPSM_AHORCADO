@@ -45,17 +45,19 @@ public class JuegoAhorcado {
         }
     }
 
-    public void pedirPalabraSecreta() {
+    public void pedirPalabraSecreta(int jugador) {
 
         String palabra = "";
 
         while (!palabra.matches("[A-Z]+")) {
 
-            System.out.print("Jugador 1 introduce una palabra: ");
+            System.out.print("Jugador " + jugador
+                    + ", introduce una palabra: ");
+
             palabra = sc.nextLine().toUpperCase().trim();
 
             if (!palabra.matches("[A-Z]+")) {
-                System.out.println("Introduce una palabra sin espacios ni numeros.");
+                System.out.println("Introduce una palabra valida.");
             }
         }
 
@@ -65,7 +67,11 @@ public class JuegoAhorcado {
             System.out.println();
         }
 
-        System.out.println("Palabra lista. Jugador 2, puedes comenzar.");
+        int jugadorAdivina = 3 - jugador;
+
+        System.out.println("Palabra preparada.");
+        System.out.println("Jugador " + jugadorAdivina
+                + ", puedes comenzar.");
     }
 
     public void mostrarPalabra() {
@@ -170,7 +176,7 @@ public class JuegoAhorcado {
         System.out.println("=======");
     }
 
-    public void jugar() {
+    public boolean jugar() {
 
         while (errores < 6 && !haGanado()) {
 
@@ -179,21 +185,23 @@ public class JuegoAhorcado {
             boolean acierto = comprobarLetra(letra);
 
             if (acierto) {
-                System.out.println("Letra correcta");
+                System.out.println("¡Letra correcta!");
             } else {
                 System.out.println("Letra incorrecta");
                 sumarError();
                 dibujarAhorcado();
             }
+
             mostrarPalabra();
         }
 
         if (haGanado()) {
-            System.out.println("Has ganado");
+            System.out.println("¡FELICIDADES! Has ganado.");
+            return true;
         } else {
             System.out.println("Has perdido. Se agotaron los 6 intentos.");
+            return false;
         }
-
     }
 
     public boolean haGanado() {
