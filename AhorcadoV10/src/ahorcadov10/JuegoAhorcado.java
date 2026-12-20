@@ -16,6 +16,8 @@ public class JuegoAhorcado {
     String palabraSecreta;
     private char[] progreso;
     private int errores = 0;
+    private String letrasUsadas = "";
+
     private Scanner sc = new Scanner(System.in);
 
     public void seleccionarPalabra() {
@@ -27,6 +29,43 @@ public class JuegoAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
+    }
+
+    public void establecerPalabra(String palabra) {
+
+        palabraSecreta = palabra.toUpperCase().trim();
+        errores = 0;
+
+        letrasUsadas = "";
+
+        progreso = new char[palabraSecreta.length()];
+
+        for (int i = 0; i < progreso.length; i++) {
+            progreso[i] = '_';
+        }
+    }
+
+    public void pedirPalabraSecreta() {
+
+        String palabra = "";
+
+        while (!palabra.matches("[A-Z]+")) {
+
+            System.out.print("Jugador 1 introduce una palabra: ");
+            palabra = sc.nextLine().toUpperCase().trim();
+
+            if (!palabra.matches("[A-Z]+")) {
+                System.out.println("Introduce una palabra sin espacios ni numeros.");
+            }
+        }
+
+        establecerPalabra(palabra);
+
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+
+        System.out.println("Palabra lista. Jugador 2, puedes comenzar.");
     }
 
     public void mostrarPalabra() {
@@ -42,13 +81,23 @@ public class JuegoAhorcado {
     public char pedirLetra() {
 
         System.out.print("Introduce una letra: ");
-        String entrada = sc.nextLine().toUpperCase();
+        String entrada = sc.nextLine().toUpperCase().trim();
 
-        while (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
+        while (entrada.length() != 1
+                || !Character.isLetter(entrada.charAt(0))
+                || letrasUsadas.contains(entrada)) {
 
-            System.out.print("Introduce una sola letra: ");
-            entrada = sc.nextLine().toUpperCase();
+            if (letrasUsadas.contains(entrada)) {
+                System.out.println("Ya has introducido esa letra.");
+            } else {
+                System.out.println("Introduce una sola letra valida.");
+            }
+
+            System.out.print("Introduce una letra: ");
+            entrada = sc.nextLine().toUpperCase().trim();
         }
+
+        letrasUsadas = letrasUsadas + entrada;
 
         return entrada.charAt(0);
     }

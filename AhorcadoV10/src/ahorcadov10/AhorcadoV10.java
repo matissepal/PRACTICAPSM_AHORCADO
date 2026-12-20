@@ -18,8 +18,9 @@ public class AhorcadoV10 {
         JuegoAhorcado juego = new JuegoAhorcado();
 
         System.out.println("BIENVENIDO AL JUEGO DEL AHORCADO");
+        juego.pedirPalabraSecreta();
 
-        juego.seleccionarPalabra();
+        //juego.seleccionarPalabra();
         juego.mostrarPalabra();
         juego.jugar();
     }
