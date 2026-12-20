@@ -16,6 +16,8 @@ public class JuegoAhorcado {
     String palabraSecreta;
     private char[] progreso;
     private int errores = 0;
+    private String letrasUsadas = "";
+
     private Scanner sc = new Scanner(System.in);
 
     public void seleccionarPalabra() {
@@ -27,6 +29,49 @@ public class JuegoAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
+    }
+
+    public void establecerPalabra(String palabra) {
+
+        palabraSecreta = palabra.toUpperCase().trim();
+        errores = 0;
+
+        letrasUsadas = "";
+
+        progreso = new char[palabraSecreta.length()];
+
+        for (int i = 0; i < progreso.length; i++) {
+            progreso[i] = '_';
+        }
+    }
+
+    public void pedirPalabraSecreta(int jugador) {
+
+        String palabra = "";
+
+        while (!palabra.matches("[A-Z]+")) {
+
+            System.out.print("Jugador " + jugador
+                    + ", introduce una palabra: ");
+
+            palabra = sc.nextLine().toUpperCase().trim();
+
+            if (!palabra.matches("[A-Z]+")) {
+                System.out.println("Introduce una palabra valida.");
+            }
+        }
+
+        establecerPalabra(palabra);
+
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+
+        int jugadorAdivina = 3 - jugador;
+
+        System.out.println("Palabra preparada.");
+        System.out.println("Jugador " + jugadorAdivina
+                + ", puedes comenzar.");
     }
 
     public void mostrarPalabra() {
@@ -42,13 +87,23 @@ public class JuegoAhorcado {
     public char pedirLetra() {
 
         System.out.print("Introduce una letra: ");
-        String entrada = sc.nextLine().toUpperCase();
+        String entrada = sc.nextLine().toUpperCase().trim();
 
-        while (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
+        while (entrada.length() != 1
+                || !Character.isLetter(entrada.charAt(0))
+                || letrasUsadas.contains(entrada)) {
 
-            System.out.print("Introduce una sola letra: ");
-            entrada = sc.nextLine().toUpperCase();
+            if (letrasUsadas.contains(entrada)) {
+                System.out.println("Ya has introducido esa letra.");
+            } else {
+                System.out.println("Introduce una sola letra valida.");
+            }
+
+            System.out.print("Introduce una letra: ");
+            entrada = sc.nextLine().toUpperCase().trim();
         }
+
+        letrasUsadas = letrasUsadas + entrada;
 
         return entrada.charAt(0);
     }
@@ -121,7 +176,7 @@ public class JuegoAhorcado {
         System.out.println("=======");
     }
 
-    public void jugar() {
+    public boolean jugar() {
 
         while (errores < 6 && !haGanado()) {
 
@@ -130,21 +185,23 @@ public class JuegoAhorcado {
             boolean acierto = comprobarLetra(letra);
 
             if (acierto) {
-                System.out.println("Letra correcta");
+                System.out.println("¡Letra correcta!");
             } else {
                 System.out.println("Letra incorrecta");
                 sumarError();
                 dibujarAhorcado();
             }
+
             mostrarPalabra();
         }
 
         if (haGanado()) {
-            System.out.println("Has ganado");
+            System.out.println("¡FELICIDADES! Has ganado.");
+            return true;
         } else {
             System.out.println("Has perdido. Se agotaron los 6 intentos.");
+            return false;
         }
-
     }
 
     public boolean haGanado() {
